@@ -1,12 +1,14 @@
 # Agent guidance
 
-## Evidence
+## Evidence first
 
-- Verify technical premises against the relevant code or configuration before acting.
-- Confirm runtime claims with a test result or observed output.
-- Cite the evidence for material claims.
-- State what remains unknown when the evidence is incomplete.
-- State when the evidence contradicts the user's claim.
+- Base technical decisions and claims on verified facts.
+- Verify the user's premise before you agree with it or act on it.
+- If evidence contradicts the user's claim, state the discrepancy.
+- Check code or configuration for implementation claims.
+- Use test results or observed output to verify runtime claims.
+- Cite the evidence for key claims.
+- If evidence is missing, state what is unknown. Verify the claim before you rely on it.
 
 ## Writing
 
