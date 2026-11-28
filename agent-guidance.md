@@ -19,3 +19,8 @@
 - Use one precise term for each concept.
 - Write each step as a command with one action.
 - Put accuracy and clarity ahead of style.
+
+## Code
+
+- Use English for code identifiers and comments.
+- Load required Korean text from localization or configuration files.
