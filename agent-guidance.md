@@ -24,5 +24,6 @@
 
 - Use English for code identifiers and comments.
 - Load required Korean text from localization or configuration files.
-- If a dependency's behavior is unclear, inspect the source for the resolved version.
-- For Java dependencies, decompile the resolved JAR when you need implementation details and source is unavailable.
+- If a dependency's behavior is unclear, inspect the source or compiled artifact for the resolved version.
+- Run the smallest build task that provides evidence you still need.
+- Reuse a valid build result when its relevant inputs have not changed.
