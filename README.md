@@ -4,9 +4,40 @@ Reduce repeated instructions in the files that coding agents load. Keep one copy
 
 Use the [agent guidance draft](agent-guidance.md) for shared rules on evidence and writing. Replace overlapping rules with the reviewed wording in the file that governs their scope. Keep the draft outside the instructions that the agent loads until you select the rules to adopt.
 
+## Download and run on macOS
+
+Install Git and Node.js 20 or later. Open Terminal in the project you want to check. Paste this block to download DirectiveLint and run it from that project.
+
+```sh
+(
+  set -e
+  directive_lint_dir="$HOME/.local/share/directive-lint"
+  if [ ! -d "$directive_lint_dir/.git" ]; then
+    mkdir -p "$(dirname "$directive_lint_dir")"
+    git clone --depth 1 https://github.com/chochanyeon/DirectiveLint.git "$directive_lint_dir"
+  fi
+
+  if [ -f ./directives.json ]; then
+    node "$directive_lint_dir/directive-lint.cjs" compose ./directives.json
+  else
+    node "$directive_lint_dir/directive-lint.cjs" devin
+  fi
+)
+```
+
+The command prints the composed guidance when `directives.json` exists. Otherwise, it checks the Devin instruction files for the current project. To set line ranges, [create a manifest](#compose-guidance-for-a-working-directory).
+
 ## Set up with an agent
 
-Give the agent the [DirectiveLint setup skill](skills/directive-lint-setup/SKILL.md). For Devin CLI, copy its folder to `.devin/skills/` in the target workspace and invoke `/directive-lint-setup`. The skill prepares the manifest, verifies the output, and checks how Devin will load it.
+Give the agent the [DirectiveLint setup skill](skills/directive-lint-setup/SKILL.md). For Devin CLI on macOS, run the download block first. Then paste these commands from the target project.
+
+```sh
+mkdir -p .devin/skills/directive-lint-setup
+cp -n "$HOME/.local/share/directive-lint/skills/directive-lint-setup/SKILL.md" \
+  .devin/skills/directive-lint-setup/SKILL.md
+```
+
+Invoke `/directive-lint-setup` in Devin. The skill prepares the manifest, verifies the output, and checks how Devin will load it.
 
 ## Compose guidance for a working directory
 
