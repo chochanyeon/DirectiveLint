@@ -29,7 +29,7 @@ The command prints the composed guidance when `directives.json` exists. Otherwis
 
 ## Set up with an agent
 
-Give the agent the [DirectiveLint setup skill](skills/directive-lint-setup/SKILL.md). For Devin CLI on macOS, run the download block first. Then paste these commands from the target project.
+Give the agent the [DirectiveLint setup skill](skills/directive-lint-setup/SKILL.md). For Devin Desktop or CLI on macOS, run the download block first. Then paste these commands from the target project.
 
 ```sh
 mkdir -p .devin/skills/directive-lint-setup
@@ -37,7 +37,39 @@ cp -n "$HOME/.local/share/directive-lint/skills/directive-lint-setup/SKILL.md" \
   .devin/skills/directive-lint-setup/SKILL.md
 ```
 
-Invoke `/directive-lint-setup` in Devin. The skill prepares the manifest, verifies the output, and checks how Devin will load it.
+Invoke `/directive-lint-setup` in Devin. Ask it to set up global guidance for Desktop or compose guidance from selected lines.
+
+## Use global guidance in Devin Desktop
+
+Install the common guidance as a global rule. On macOS, run the download block first. Then paste this block.
+
+```sh
+(
+  set -eC
+  directive_lint_source="$HOME/.local/share/directive-lint/agent-guidance.md"
+  directive_lint_rule="$HOME/.devin/rules/directive-lint.md"
+  test -r "$directive_lint_source"
+  mkdir -p "$(dirname "$directive_lint_rule")"
+  if [ ! -e "$directive_lint_rule" ]; then
+    {
+      printf '%s\n' '---' 'trigger: always_on' '---' ''
+      cat "$directive_lint_source"
+    } > "$directive_lint_rule"
+  fi
+)
+```
+
+Merge this setting into `.devin/config.local.json` in the target project. Keep the other settings in the file.
+
+```json
+{
+  "read_config_from": {
+    "agents_standard": false
+  }
+}
+```
+
+This turns off automatic imports for standard project instruction files such as `AGENTS.md` and `AGENTS.local.md`. Check native `.devin/rules/` separately. Keep any required project instructions available. Open a new Devin Local session and check **Agents → Customize → Rules**. [Desktop rules](https://docs.devin.ai/desktop/devin-local/customizations) · [Import settings](https://docs.devin.ai/cli/extensibility/rules#controlling-imports)
 
 ## Compose guidance for a working directory
 
