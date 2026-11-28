@@ -39,6 +39,8 @@ cp -n "$HOME/.local/share/directive-lint/skills/directive-lint-setup/SKILL.md" \
 
 Invoke `/directive-lint-setup` in Devin. Ask it to set up global guidance for Desktop or compose guidance from selected lines.
 
+For Java library updates, framework migrations, or company SDK upgrades, copy the [Java upgrade skill](skills/java-dependency-upgrade/SKILL.md) folder to `.devin/skills/`. Invoke `/java-dependency-upgrade` with the dependency and target version.
+
 ## Use global guidance in Devin Desktop
 
 Install the common guidance as a global rule. On macOS, run the download block first. Then paste this block.
