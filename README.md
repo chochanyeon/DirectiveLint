@@ -4,6 +4,36 @@ Reduce repeated instructions in the files that coding agents load. Keep one copy
 
 Use the [agent guidance draft](agent-guidance.md) for shared rules on evidence and writing. Replace overlapping rules with the reviewed wording in the file that governs their scope. Keep the draft outside the instructions that the agent loads until you select the rules to adopt.
 
+## Set up with an agent
+
+Give the agent the [DirectiveLint setup skill](skills/directive-lint-setup/SKILL.md). For Devin CLI, copy its folder to `.devin/skills/` in the target workspace and invoke `/directive-lint-setup`. The skill prepares the manifest, verifies the output, and checks how Devin will load it.
+
+## Compose guidance for a working directory
+
+Use Node.js 20 or later. Save a JSON manifest with the files to include. Resolve all paths from the manifest's directory. Run the command from the declared working directory.
+
+```json
+{
+  "workingDirectory": ".",
+  "global": [{ "file": "../shared/AGENTS.md" }],
+  "local": [
+    {
+      "file": "AGENTS.md",
+      "exclude": ["4-9", "10-17", 21],
+      "sha256": "<sha256-of-AGENTS.md>"
+    }
+  ]
+}
+```
+
+Use `exclude` to drop lines or `include` to keep only those lines. Mix line numbers such as `21` with ranges such as `"4-9"`. A range includes both ends. Line numbers start at 1 and appear in source order. Set `sha256` for each filtered file. On PowerShell use `(Get-FileHash ./AGENTS.md -Algorithm SHA256).Hash`. Review the line selection if the source file changes.
+
+```sh
+node /path/to/directive-lint/directive-lint.cjs compose ./directives.json
+```
+
+The command writes the composed text to stdout in this order: agent guidance, global guidance, local guidance. The source files stay intact. Keep required instructions in the composed text. Configure the agent to load the composed guidance once. A Devin startup hook adds context alongside any guidance Devin loads itself.
+
 ## Remove repeated instructions
 
 Use Node.js 20 or later. Choose two files that the agent loads together. Put the file that will keep the rule first. For example, keep a rule that applies to every project in the Devin user `AGENTS.md`.

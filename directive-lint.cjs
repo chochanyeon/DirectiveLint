@@ -6,6 +6,7 @@ const { homedir } = require('node:os');
 const { isAbsolute, join, relative, resolve, sep } = require('node:path');
 const { lint } = require('./lint.cjs');
 const { compact } = require('./compact.cjs');
+const { compose } = require('./compose.cjs');
 
 const previewGuard = 'DIRECTIVE_LINT_CODEX_PREVIEW';
 const codexNpmBinary = 'npm/node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe';
@@ -142,6 +143,10 @@ function main() {
       compact(args);
       return;
     }
+    if (mode === 'compose') {
+      compose(args);
+      return;
+    }
     const event = hook ? JSON.parse(readFileSync(0, 'utf8')) : null;
     if (event && event.hook_event_name !== 'SessionStart') return;
     const cwd = resolve(event?.cwd ?? (hook ? process.env.DEVIN_PROJECT_DIR : undefined) ?? process.cwd());
@@ -155,7 +160,7 @@ function main() {
     } else if (mode === 'devin' || mode === 'devin-hook') {
       documents = devinDocuments(args.length ? resolve(args[0]) : cwd, hook ? process.env.DEVIN_PROJECT_DIR : undefined);
     } else {
-      throw new Error('Usage: node directive-lint.cjs devin [directory] | files <file...> | style <file...> | compact <canonical> <target> | codex');
+      throw new Error('Usage: node directive-lint.cjs compose <manifest.json> | devin [directory] | files <file...> | style <file...> | compact <canonical> <target> | codex');
     }
 
     let findings = lint(documents);
