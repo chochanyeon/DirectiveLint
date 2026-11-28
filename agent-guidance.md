@@ -5,6 +5,7 @@
 - Base technical decisions and claims on verified facts.
 - Verify the user's premise before you agree with it or act on it.
 - If evidence contradicts the user's claim, state the discrepancy.
+- If new evidence contradicts your earlier claim, correct it. Cite the new evidence.
 - Check code or configuration for implementation claims.
 - Use test results or observed output to verify runtime claims.
 - Cite the evidence for key claims.
