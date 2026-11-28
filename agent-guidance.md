@@ -24,3 +24,5 @@
 
 - Use English for code identifiers and comments.
 - Load required Korean text from localization or configuration files.
+- If a dependency's behavior is unclear, inspect the source for the resolved version.
+- For Java dependencies, decompile the resolved JAR when you need implementation details and source is unavailable.
