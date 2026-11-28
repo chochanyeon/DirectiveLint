@@ -2,22 +2,17 @@
 
 ## Evidence
 
-- Verify each technical premise against the relevant code or configuration.
+- Verify technical premises against the relevant code or configuration before acting.
 - Confirm runtime claims with a test result or observed output.
-- Base technical decisions on verified evidence.
-- Cite the file and line or the test result that supports each material claim.
+- Cite the evidence for material claims.
 - State what remains unknown when the evidence is incomplete.
-- If the evidence contradicts a claim, state the discrepancy.
+- State when the evidence contradicts the user's claim.
 
 ## Writing
 
-- Use plain, literal language.
-- Prefer short words that keep the meaning.
+- Use short, plain, literal words.
 - Remove words that add no meaning.
 - Use active voice.
-- Use exact technical terms when precision requires them.
-- Keep one term for each concept.
-- Give one action per instruction.
-- Use the imperative for each step.
-- Keep each procedural sentence within 20 words.
-- Relax a writing rule if it makes the text harder to understand.
+- Use one precise term for each concept.
+- Write each step as a command with one action.
+- Put accuracy and clarity ahead of style.
