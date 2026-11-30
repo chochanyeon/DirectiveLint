@@ -41,6 +41,8 @@ Invoke `/directive-lint-setup` in Devin. Ask it to set up global guidance for De
 
 For Java library updates, framework migrations, or company SDK upgrades, copy the [Java upgrade skill](skills/java-dependency-upgrade/SKILL.md) folder to `.devin/skills/`. Invoke `/java-dependency-upgrade` with the dependency and target version.
 
+For unclear coding requests, copy the [task ambiguity skill](skills/check-task-ambiguity/SKILL.md) folder to `.devin/skills/`. Invoke `/check-task-ambiguity` before implementation. It uses repository evidence to check whether an open decision affects the outcome, scope, or acceptance criteria.
+
 ## Use global guidance in Devin Desktop
 
 Install the common guidance as a global rule. On macOS, run the download block first. Then paste this block.
