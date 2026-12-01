@@ -14,7 +14,8 @@
 ## Before editing
 
 - Use relevant code, tests, and instructions to confirm the expected result, allowed changes, behavior to preserve, and completion criteria.
-- If a decision that affects any of these remains unresolved, ask one focused question and wait for the answer before editing.
+- If a decision that affects any of these remains unresolved, ask one focused question. Use an interactive question tool when available.
+- Wait for the answer before editing. Continue the requested work once the answer resolves the decision.
 
 ## Writing
 
