@@ -1,0 +1,40 @@
+weak_terms:
+  - improve
+  - optimize
+  - enhance
+  - support
+  - manage
+  - handle
+  - fix
+  - refactor
+  - robust
+  - flexible
+  - efficient
+  - clean
+  - better
+  - properly
+  - stabilize
+  - harden
+  - simplify
+  - modernize
+  - 개선
+  - 최적화
+  - 적절히
+  - 적절하게
+  - 알아서
+  - 효율적으로
+  - 더 빨라
+  - 더 빠르
+  - 더 빠르게
+  - 더 잘
+
+rules:
+  weak_action_without_metric:
+    severity: high
+    score: 10
+  broad_scope_operation:
+    severity: medium
+    score: 6
+  undefined_operational_behavior:
+    severity: high
+    score: 10

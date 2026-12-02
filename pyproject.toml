@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "directivelint-dpaa"
+version = "0.2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "markdown-it-py>=3.0",
+    "PyYAML>=6.0",
+    "typer>=0.12",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+dpaa = "dpaa.cli:app"
+dpaa-hook = "dpaa.hook:main"
+sbadr = "sbadr.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dpaa", "sbadr"]

@@ -1,0 +1,2 @@
+metric: '\d+(?:\.\d+)?\s*(?:milliseconds?|seconds?|secs?|minutes?|mins?|hours?|retries|requests|attempts|[kmgt]b|ms|s|%|밀리초|초|분|시간|회|번|건)(?![A-Za-z])'
+korean_observable: '(?:HTTP\s*[1-5]\d\d(?:을|를|로|으로)?\s*(?:반환|응답)|종료\s*코드(?:가|는|로)?\s*\d+|테스트(?:가|를)?\s*(?:모두\s*)?통과|(?:오류|경고)(?:가|는)?\s*(?:없|0건))'

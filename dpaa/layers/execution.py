@@ -1,0 +1,48 @@
+from __future__ import annotations
+from pathlib import Path
+import yaml
+
+from dpaa.criteria import METRIC_RE, has_korean_observable
+
+from dpaa.layers.base import LayerAnalyzer
+from dpaa.models import Finding, LayerResult
+from dpaa.parser import PlanDocument, split_sentences
+from dpaa.suggestions import get_suggestion
+
+_RULES_PATH = Path(__file__).parent.parent / "rules" / "execution.yaml"
+
+
+
+def _load_rules() -> dict:
+    return yaml.safe_load(_RULES_PATH.read_text(encoding="utf-8"))
+
+
+class ExecutionLayer(LayerAnalyzer):
+    LAYER_NAME = "execution"
+
+    def analyze(self, doc: PlanDocument) -> LayerResult:
+        rules = _load_rules()
+        weak_terms = rules["weak_terms"]
+        rule_cfg = rules["rules"]["weak_action_without_metric"]
+
+        findings: list[Finding] = []
+
+        for section in doc.sections.values():
+            for line_no, sentence in split_sentences(section.content, section.content_line_map):
+                lower = sentence.lower()
+                has_weak = any(term in lower for term in weak_terms)
+                has_metric = bool(METRIC_RE.search(sentence)) or has_korean_observable(sentence)
+
+                if has_weak and not has_metric:
+                    findings.append(Finding(
+                        layer=self.LAYER_NAME,
+                        rule="weak_action_without_metric",
+                        severity=rule_cfg["severity"],
+                        line=line_no,
+                        text=sentence,
+                        message="Weak action term without measurable metric.",
+                        score=rule_cfg["score"],
+                        suggestion=get_suggestion("weak_action_without_metric"),
+                    ))
+
+        return self._make_result(findings)

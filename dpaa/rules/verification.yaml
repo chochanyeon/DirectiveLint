@@ -1,0 +1,38 @@
+acceptance_triggers:
+  - pass if
+  - pass when
+  - must
+  - should
+  - 야 해
+  - 야 한
+  - 야 돼
+  - 야 합
+  - 성공 조건
+  - 통과 조건
+
+threshold_patterns:
+  - "<"
+  - ">"
+  - "<="
+  - ">="
+  - at most
+  - at least
+  - no more than
+  - within
+  - below
+  - above
+  - 이내
+  - 이하
+  - 이상
+  - 미만
+  - 초과
+  - 최대
+  - 최소
+
+rules:
+  missing_threshold:
+    severity: high
+    score: 10
+  missing_metric:
+    severity: high
+    score: 10

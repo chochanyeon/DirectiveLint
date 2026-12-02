@@ -27,6 +27,60 @@ Install Git and Node.js 20 or later. Open Terminal in the project you want to ch
 
 The command prints the composed guidance when `directives.json` exists. Otherwise, it checks the Devin instruction files for the current project. To set line ranges, [create a manifest](#compose-guidance-for-a-working-directory).
 
+## Check a task or plan for ambiguity
+
+From the DirectiveLint checkout, install the Python tools in a virtual environment (Python 3.10 or later). On macOS or Linux:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+.venv/bin/dpaa tests/fixtures/good_plan.md
+.venv/bin/dpaa --profile prompt path/to/request.md
+```
+
+On Windows use `.venv\Scripts\python.exe` and `.venv\Scripts\dpaa.exe`. Add `--output report.json` for rule names, source lines and suggestions. DPAA returns 1 for a FAIL verdict. PASS and WARN return 0.
+
+DPAA checks Korean, English and mixed text locally. Korean rules cover vague actions, deadlines, unresolved placeholders and acceptance criteria. They recognize units such as `회`, `초` and `ms` and observable results such as a passing test or an HTTP response. The checks use sentence boundaries and word patterns. A PASS means that the configured rules allowed the text. Business decisions may still need clarification.
+
+### Check a marked request before Devin starts a turn
+
+Add the following event to the project's `.devin/hooks.v1.json`. Replace the executable path with the absolute path to your installation. Use `dpaa-hook.exe` on Windows.
+
+```json
+{
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "\"/absolute/path/to/directive-lint/.venv/bin/dpaa-hook\"",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}
+```
+
+Begin a new request with `[작업]` or `[task]` to check it. The hook allows ordinary conversation and follow-ups. For a marked request it blocks an empty body or a DPAA prompt-profile FAIL, prints a clarification question and exits with code 2. The prompt profile fails when a weak action and an acceptance criterion without a measure occur together, or when the plan exceeds the configured failure threshold. An unresolved placeholder together with a missing measure also fails. Warnings allow submission. These rules need neither Java nor an LLM. Devin disables hooks in Restricted Mode. [Devin Local hooks](https://docs.devin.ai/desktop/devin-local/customizations#hooks)
+
+### Check English syntax with CoreNLP
+
+Build and start the optional CoreNLP service from the checkout. These commands bind it to localhost. Docker downloads the Java libraries and English model during the build.
+
+```sh
+docker build -t directivelint-corenlp:4.6.0 corenlp
+docker run --rm -d --name directivelint-corenlp -p 127.0.0.1:9000:9000 directivelint-corenlp:4.6.0
+# Wait for the service to become ready before running the analysis.
+curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:9000/ready
+.venv/bin/sbadr analyze tests/fixtures/good_plan.md --no-start-server
+docker stop directivelint-corenlp
+```
+
+SBADR reports PASS (0), WARN (1) or FAIL (2). For a locally unpacked Stanford distribution, set `CORENLP_HOME` to the directory containing the jars and run `sbadr analyze plan.md`. For Korean or mixed text, use `dpaa`. Stanford's official 4.6.0 release provides the English model used by SBADR. [Stanford downloads and supported models](https://stanfordnlp.github.io/CoreNLP/download.html)
+
+DPAA and the SBADR client were imported from [harness at 5463cc4](https://github.com/chochanyeon/harness/tree/5463cc42da0afee7b1d15d462b2720b40011aea0/target/.pi). DirectiveLint's analyzer and ruleset start at version 0.2.0. To run the Python regression suite, use `uv run --extra dev python -m pytest -q`.
+
 ## Set up with an agent
 
 Give the agent the [DirectiveLint setup skill](skills/directive-lint-setup/SKILL.md). For Devin Desktop or CLI on macOS, run the download block first. Then paste these commands from the target project.
