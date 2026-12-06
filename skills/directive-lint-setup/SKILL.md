@@ -9,13 +9,14 @@ description: Set up DirectiveLint for Devin. Install global guidance and configu
 
 1. Identify the target working directory and agent. Use the current directory if the user gives no other path.
 2. Inspect the files and settings that supply global and local instructions. Identify which rules must reach the model.
-3. Use an existing DirectiveLint checkout. If needed, clone [DirectiveLint](https://github.com/chochanyeon/DirectiveLint) into a user-owned tool directory. Check for `agent-guidance.md`.
+3. Use an existing DirectiveLint checkout. If needed, clone [DirectiveLint](https://github.com/chochanyeon/DirectiveLint) into a user-owned tool directory. Verify that the agent can read `agent-guidance.md` and `memory-guide.md`.
 
 ## Use global guidance in Devin Desktop
 
 Use this path when the user wants global guidance and wants to turn off standard project instructions. Use composition when the user requests line selection.
 
 1. Install `agent-guidance.md` as `~/.devin/rules/directive-lint.md`. Add frontmatter with `trigger: always_on`. Preserve existing global rules. If the destination already exists, review it before changing it. [Desktop rules](https://docs.devin.ai/desktop/devin-local/customizations#rule-files)
+   Point its Memory section to `memory-guide.md` in the actual checkout. When upgrading, replace the old inline memory procedures with this section.
 2. In the target workspace, merge this setting into `.devin/config.local.json`. Preserve other settings and keep required rules available. [Project settings](https://docs.devin.ai/cli/extensibility/configuration) · [Import settings](https://docs.devin.ai/cli/extensibility/rules#controlling-imports)
 
    ```json
