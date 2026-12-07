@@ -11,6 +11,13 @@
 - If a choice affecting these remains unresolved, ask one focused question. Use an interactive question tool when available. Wait for the answer before editing.
 - Limit changes to the agreed scope.
 
+## Worktrees
+
+- Use the worktree root designated by the user or the environment. Otherwise, create branch worktrees at `~/workspace/worktrees/<repo>/<task>`.
+- Keep branch worktrees outside the primary checkout. For a new primary checkout, default to `~/workspace/<repo>`. Keep existing checkouts in place.
+- Use a task ID or short task name for `<task>`. Add `<owner>` before `<repo>` in the default worktree path when repository names collide.
+- For work scoped to one project in a monorepo, create the worktree with `--no-checkout`. Configure cone-mode sparse checkout for the project and the shared paths needed for builds and tests. Use a full checkout if the change spans projects or you cannot identify the required paths.
+
 ## Code
 
 - Use English identifiers and comments. Load required Korean text from localization or configuration files.
