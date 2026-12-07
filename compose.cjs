@@ -66,9 +66,7 @@ function compose(args) {
   if (relative(expected, realpathSync(process.cwd()))) throw new Error('Run this manifest from ' + expected);
 
   const guidance = realpathSync(join(__dirname, 'agent-guidance.md'));
-  // A composed prompt can be used outside the default installation directory.
-  const memoryGuide = join(__dirname, 'memory-guide.md');
-  const blocks = [selectLines(guidance, {}).replace('~/.local/share/directive-lint/memory-guide.md', () => memoryGuide)];
+  const blocks = [selectLines(guidance, {})];
   const seen = [guidance];
   for (const layer of ['global', 'local']) {
     const entries = config[layer] === undefined ? [] : config[layer];

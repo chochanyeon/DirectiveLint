@@ -107,10 +107,15 @@ Install the common guidance as a global rule. On macOS, run the download block f
 (
   set -eC
   directive_lint_source="$HOME/.local/share/directive-lint/agent-guidance.md"
+  directive_lint_memory_source="$HOME/.local/share/directive-lint/memory-guide.md"
+  directive_lint_memory="$HOME/.devin/memory-guide.md"
   directive_lint_rule="$HOME/.devin/rules/directive-lint.md"
   test -r "$directive_lint_source"
-  test -r "$HOME/.local/share/directive-lint/memory-guide.md"
+  test -r "$directive_lint_memory_source"
   mkdir -p "$(dirname "$directive_lint_rule")"
+  if [ ! -e "$directive_lint_memory" ]; then
+    cat "$directive_lint_memory_source" > "$directive_lint_memory"
+  fi
   if [ ! -e "$directive_lint_rule" ]; then
     {
       printf '%s\n' '---' 'trigger: always_on' '---' ''
@@ -120,7 +125,7 @@ Install the common guidance as a global rule. On macOS, run the download block f
 )
 ```
 
-The global rule points to the [memory guide](memory-guide.md) in the checkout. Keep the checkout accessible to Devin. For an existing installation, merge the new Memory section into the installed rule and remove the old inline memory procedures. The command above preserves existing rules.
+The global rule points to the [memory guide](memory-guide.md) installed at `~/.devin/memory-guide.md`. The command preserves an existing guide and global rule. To upgrade, review the installed guide and merge the current Memory section into the installed rule.
 
 Merge this setting into `.devin/config.local.json` in the target project. Keep the other settings in the file.
 
@@ -158,7 +163,7 @@ Use `exclude` to drop lines or `include` to keep only those lines. Mix line numb
 node /path/to/directive-lint/directive-lint.cjs compose ./directives.json
 ```
 
-The command writes the composed text to stdout in this order: agent guidance, global guidance, local guidance. Its Memory section points to the guide in the running checkout. Keep that path readable on the machine that uses the prompt. The source files stay intact. Keep required instructions in the composed text. Configure the agent to load the composed guidance once. A Devin startup hook adds context alongside any guidance Devin loads itself.
+The command writes the composed text to stdout in this order: agent guidance, global guidance, local guidance. Install the guide at `~/.devin/memory-guide.md` on the machine that uses the prompt. The source files stay intact. Keep required instructions in the composed text. Configure the agent to load the composed guidance once. A Devin startup hook adds context alongside any guidance Devin loads itself.
 
 ## Remove repeated instructions
 

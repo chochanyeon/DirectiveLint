@@ -31,9 +31,9 @@
 
 ## Memory
 
-Read the relevant section of `~/.local/share/directive-lint/memory-guide.md` only for these tasks.
+Read the relevant section of `~/.devin/memory-guide.md` only for these tasks.
 
 - Hand off or resume a task across sessions.
 - Retrieve prior knowledge relevant to a decision.
-- Before finishing, record verified reusable findings or explicitly stated standing preferences.
+- Before finishing, record verified reusable findings, effective methods worth repeating, or explicitly stated standing preferences.
 - Track repeated work, retries, extra steps, or delays as they occur. Save those observations before finishing.

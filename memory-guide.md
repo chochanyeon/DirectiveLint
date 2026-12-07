@@ -19,12 +19,13 @@ Before the final response, create one new `<timestamp>-<topic>.md` per applicabl
 - For `domain` notes, save reusable findings verified during the task. Cite the relevant code, configuration, or test.
 - For `preference` notes, save only preferences the user explicitly set for future work. Cite the message.
 - For `improvement` notes, track repetitive work, retries, extra steps, and delays as they occur. Record evidence and impact. Group repeats and count them when known. List any proposed fix separately.
+- For `practice` notes, save a method when you can name a future task where it would help. Record when to use it, the key step or command, and the observed result. Link to evidence. Record measured savings when available.
 
 Store repository notes in `~/.devin/knowledge/repos/<owner>/<repo>/` and cross-project preferences in `~/.devin/knowledge/personal/`. Leave existing notes intact. Omit secrets and sensitive personal data. Use searchable names in filenames and frontmatter.
 
 ```markdown
 ---
-kind: "<domain, preference, or improvement>"
+kind: "<domain, preference, improvement, or practice>"
 scope: "<owner/repo or personal>"
 date: "YYYY-MM-DD"
 summary: "<one-sentence summary>"
