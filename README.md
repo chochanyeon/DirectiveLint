@@ -95,6 +95,8 @@ Invoke `/directive-lint-setup` in Devin. Ask it to set up global guidance for De
 
 For Java library updates, framework migrations, or company SDK upgrades, copy the [Java upgrade skill](skills/java-dependency-upgrade/SKILL.md) folder to `.devin/skills/`. Invoke `/java-dependency-upgrade` with the dependency and target version.
 
+For locally reproducible Spring Boot regression tests, copy the entire [Spring regression tests skill](skills/spring-regression-tests/SKILL.md) folder to `.devin/skills/`. Invoke `/spring-regression-tests` with a specific behavior or name the project for a full regression baseline.
+
 For unclear coding requests, copy the [task ambiguity skill](skills/check-task-ambiguity/SKILL.md) folder to `.devin/skills/`. Invoke `/check-task-ambiguity` before implementation. It uses repository evidence to check whether an open decision affects the outcome, scope, or acceptance criteria.
 
 ## Use global guidance in Devin Desktop
