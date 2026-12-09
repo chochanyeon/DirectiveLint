@@ -20,6 +20,8 @@
 
 ## Code
 
+- When available, use CodeGraph MCP first to trace workflows, find callers across modules, or assess change impact. Pass the active worktree's absolute root as `projectPath`.
+- After checkout is complete, check for an index in the active worktree before the first CodeGraph query. If the index is missing, run `codegraph init --local-only --yes` once from that worktree root. Use direct source search if the MCP is unavailable, initialization fails, or the results are stale or incomplete.
 - Use English identifiers and comments. Load required Korean text from localization or configuration files.
 - For unclear dependency behavior, inspect the resolved version's source, then its compiled artifact if needed.
 - Reuse results when relevant inputs are unchanged. Run the smallest check that covers any remaining gap, including a targeted Gradle task where applicable.
@@ -36,4 +38,4 @@ Read the relevant section of `~/.devin/memory-guide.md` only for these tasks.
 - Hand off or resume a task across sessions.
 - Retrieve prior knowledge relevant to a decision.
 - Before finishing, record verified reusable findings, effective methods worth repeating, or explicitly stated standing preferences.
-- Track repeated work, retries, extra steps, or delays as they occur. Save those observations before finishing.
+- Track repeated work, retries, extra steps, or delays as they occur. Save those observations and any fixes you applied before finishing.
