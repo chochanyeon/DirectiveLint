@@ -22,9 +22,11 @@
 
 - When available, use CodeGraph MCP first to trace workflows, find callers across modules, or assess change impact. Pass the active worktree's absolute root as `projectPath`.
 - After checkout is complete, check for an index in the active worktree before the first CodeGraph query. If the index is missing, run `codegraph init --local-only --yes` once from that worktree root. Use direct source search if the MCP is unavailable, initialization fails, or the results are stale or incomplete.
+- Run related steps in one shell call or short script when they need no intermediate decisions.
 - Use English identifiers and comments. Load required Korean text from localization or configuration files.
 - For unclear dependency behavior, inspect the resolved version's source, then its compiled artifact if needed.
 - Reuse results when relevant inputs are unchanged. Run the smallest check that covers any remaining gap, including a targeted Gradle task where applicable.
+- Prefer local checks. Use remote tools such as Loki, CircleCI, or Grafana only when requested or when required evidence exists only remotely.
 - Check completion criteria against results. Report any unverified behavior.
 
 ## Writing
