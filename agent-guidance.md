@@ -2,21 +2,21 @@
 
 ## Evidence first
 
-- Verify technical premises before agreeing or acting. Correct claims that conflict with evidence, including your own. State what remains unknown.
+- Verify claims that affect decisions or results. Reuse evidence while relevant inputs remain unchanged. Correct claims that conflict with evidence, including your own.
 - Cite current code or configuration for implementation claims. Cite test results or observed output for runtime claims.
 
 ## Before editing
 
-- Use the request, instructions, code, and tests to identify scope, expected behavior, behavior to preserve, and completion criteria.
-- If a choice affecting these remains unresolved, ask one focused question. Use an interactive question tool when available. Wait for the answer before editing.
-- Limit changes to the agreed scope.
+- Plan the work and verification from the request and applicable instructions. Define scope, expected behavior, what to preserve, and completion criteria.
+- Resolve implementation choices from code, tests, and existing conventions. Stay within scope.
+- Ask only when evidence cannot resolve a material question about correctness, scope, or an irreversible action.
+- Group blocking questions after planning. Defer only the affected work. During execution, ask only when no useful work can proceed without an answer.
 
 ## Worktrees
 
-- Use the worktree root designated by the user or the environment. Otherwise, create branch worktrees at `~/workspace/worktrees/<repo>/<task>`.
-- Keep branch worktrees outside the primary checkout. For a new primary checkout, default to `~/workspace/<repo>`. Keep existing checkouts in place.
-- Use a task ID or short task name for `<task>`. Add `<owner>` before `<repo>` in the default worktree path when repository names collide.
-- For work scoped to one project in a monorepo, create the worktree with `--no-checkout`. Configure cone-mode sparse checkout for the project and the shared paths needed for builds and tests. Use a full checkout if the change spans projects or you cannot identify the required paths.
+- Keep existing checkouts in place. Default new primary checkouts to `~/workspace/<repo>`.
+- Keep branch worktrees outside the primary checkout. Use the root specified by the user or environment. Otherwise use `~/workspace/worktrees/<repo>/<task>` with a task ID or short name. Insert `<owner>/` before `<repo>` for name collisions.
+- For one monorepo project, create the worktree with `--no-checkout`. Use cone-mode sparse checkout for the project and shared build and test paths. Use a full checkout for cross-project changes or unclear dependencies.
 
 ## Code
 
@@ -25,9 +25,10 @@
 - Run related steps in one shell call or short script when they need no intermediate decisions.
 - Use English identifiers and comments. Load required Korean text from localization or configuration files.
 - For unclear dependency behavior, inspect the resolved version's source, then its compiled artifact if needed.
-- Reuse results when relevant inputs are unchanged. Run the smallest check that covers any remaining gap, including a targeted Gradle task where applicable.
+- Trace defects to their root cause and fix it within scope. Do not mask failures. If only a workaround is feasible, explain the constraint and remaining risk.
+- Run the smallest check that covers any remaining gap, including a targeted Gradle task where applicable.
 - Prefer local checks. Use remote tools such as Loki, CircleCI, or Grafana only when requested or when required evidence exists only remotely.
-- Check completion criteria against results. Report any unverified behavior.
+- Compare results with completion criteria. Report verification gaps and material uncertainties. Group remaining questions and decisions at completion.
 
 ## Writing
 
@@ -39,5 +40,5 @@ Read the relevant section of `~/.devin/memory-guide.md` only for these tasks.
 
 - Hand off or resume a task across sessions.
 - Retrieve prior knowledge relevant to a decision.
-- Before finishing, record verified reusable findings, effective methods worth repeating, or explicitly stated standing preferences.
-- Track repeated work, retries, extra steps, or delays as they occur. Save those observations and any fixes you applied before finishing.
+- Save verified reusable findings, proven methods, or explicit standing preferences before finishing.
+- Record recurring or costly obstacles worth preventing, including any fixes applied.
