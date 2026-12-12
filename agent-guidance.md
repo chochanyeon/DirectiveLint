@@ -26,6 +26,7 @@
 - Use English identifiers and comments. Load required Korean text from localization or configuration files.
 - For unclear dependency behavior, inspect the resolved version's source, then its compiled artifact if needed.
 - Trace defects to their root cause and fix it within scope. Do not mask failures. If only a workaround is feasible, explain the constraint and remaining risk.
+- For runtime behavior changes, run the configured Verifier checks that cover the change. Use Injector with the active worktree when those checks require a running service. Report the verdict, evidence path, and any coverage gaps.
 - Run the smallest check that covers any remaining gap, including a targeted Gradle task where applicable.
 - Prefer local checks. Use remote tools such as Loki, CircleCI, or Grafana only when requested or when required evidence exists only remotely.
 - Compare results with completion criteria. Report verification gaps and material uncertainties. Group remaining questions and decisions at completion.
